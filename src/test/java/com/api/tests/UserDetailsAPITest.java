@@ -1,46 +1,27 @@
 package com.api.tests;
 
+import static com.api.constant.Role.*;
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.lessThan;
 
 import java.io.IOException;
 
 import org.testng.annotations.Test;
 
-import com.api.constant.Role;
+import com.utils.Specutil;
 
-import static com.utils.AuthTokenProvider.*;
-
-import static com.utils.ConfigManager.*;
-
-import io.restassured.http.ContentType;
-import io.restassured.http.Header;
 import io.restassured.module.jsv.JsonSchemaValidator;
 
 public class UserDetailsAPITest {
 	
 	@Test
 	public void userDetailsAPITest() throws IOException
-	{
-		
-		Header authHeader = new Header("Authorization", getToken(Role.FD));
-		
+	{	
 		given()
-		.baseUri(getProerty("BASE_URI"))
-		.and()
-		.header(authHeader)
-		.and()
-		.accept(ContentType.JSON)
-		.log().method()
-		.log().uri()
-		.log().body()
-		.log().headers()
+		.spec(Specutil.requestSpecWithAuth(FD))
 		.when()
 		.get("userdetails")
 		.then()
-		.log().all()
-		.statusCode(200)
-		.time(lessThan(1000L))
+		.spec(Specutil.responseSpec_OK())
 		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-Schema/UserDetailsResponseSchema.json"));
 		
 	}

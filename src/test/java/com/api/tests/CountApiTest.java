@@ -5,16 +5,13 @@ import static com.utils.AuthTokenProvider.getToken;
 import static com.utils.ConfigManager.getProerty;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.Matchers.blankOrNullString;
-import static org.hamcrest.Matchers.containsInAnyOrder;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.everyItem;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
-import static org.hamcrest.Matchers.lessThan;
-import static org.hamcrest.Matchers.not;
-import static org.hamcrest.Matchers.notNullValue;
+
+import static org.hamcrest.Matchers.*;
+
 
 import org.testng.annotations.Test;
+
+import com.utils.Specutil;
 
 public class CountApiTest {
 
@@ -23,19 +20,12 @@ public class CountApiTest {
 	{
 		
 		given()
-		.baseUri(getProerty("BASE_URI"))
-		.and()
-		.header("Authorization", getToken(FD))
-		.log().uri()
-		.log().method()
-		.log().headers()
+		.spec(Specutil.requestSpecWithAuth(FD))
 		.when()
 		.get("/dashboard/count")
 		.then()
-		.log().all()
-		.statusCode(200)
+		.spec(Specutil.responseSpec_OK())
 		.body("message", equalTo("Success"))
-		.time(lessThan(1000L))
 		.body("data", notNullValue())
 		.body("data.size()", equalTo(3))
 		.body("data.count", everyItem(greaterThanOrEqualTo(0)))
@@ -50,16 +40,11 @@ public class CountApiTest {
 	{
 		
 		given()
-		.baseUri(getProerty("BASE_URI"))
-		.and()
-		.log().uri()
-		.log().method()
-		.log().headers()
+		.spec(Specutil.requestSpec())
 		.when()
 		.get("/dashboard/count")
 		.then()
-		.log().all()
-		.statusCode(401);
+		.spec(Specutil.responseSpec_TEXT(401));
 		
 	}
 	
