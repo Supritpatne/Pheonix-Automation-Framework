@@ -9,6 +9,8 @@ import java.io.IOException;
 import org.testng.annotations.Test;
 
 import com.api.testscom.api.pojo.UserCredentials;
+import com.utils.Specutil;
+
 import static com.utils.ConfigManager.*;
 
 import  io.restassured.http.ContentType;
@@ -27,27 +29,14 @@ public class LoginAPITest {
 		UserCredentials userCredentials = new UserCredentials("iamfd", "password");
 		
 		given()
-		.baseUri(getProerty("BASE_URI"))
-		.and()
-		.contentType(ContentType.JSON)
-		.and()
-		.accept(ContentType.JSON)
-		.and()
-		.body(userCredentials)
-		.log().uri()
-		.log().method()
-		.log().headers()
-		.log().body()
+			.spec(Specutil.requestSpec(userCredentials))
 		.when()
-		.post("login")
+			.post("login")
 		.then()
-		.log().all()
-		.statusCode(200)
-		.time(lessThan(1000L))
-		.and()
-		.body("message",equalTo("Success"))
-		.and()
-		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-Schema/LoginResponseSchema.json"));
+			.spec(Specutil.responseSpec_OK())
+			.body("message",equalTo("Success"))
+			.and()
+			.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-Schema/LoginResponseSchema.json"));
 		
 	}
 

@@ -12,6 +12,7 @@ import org.testng.annotations.Test;
 import com.api.constant.Role;
 import com.utils.AuthTokenProvider;
 import com.utils.ConfigManager;
+import com.utils.Specutil;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
 
@@ -21,21 +22,11 @@ public class MasterAPITest {
 	public void masterAPITest()
 	{
 		given()
-		.baseUri(getProerty("BASE_URI"))
-		.and()
-		.headers("Authorization",getToken(FD))
-		.and()
-		.contentType("")
-		.log().uri()
-		.log().method()
-		.log().headers()
+		.spec(Specutil.requestSpecWithAuth(FD))
 		.when()
 		.post("master") // default content-Tpe application/url-formencoded
 		.then()
-		.log()
-		.all()
-		.statusCode(200)
-		.time(lessThan(1000L))
+		.spec(Specutil.responseSpec_OK())
 		.body("message", equalTo("Success"))
 		.body("data", notNullValue())
 		.body("data", hasKey("mst_model"))
@@ -56,18 +47,11 @@ public class MasterAPITest {
 	{
 		
 		given()
-		.baseUri(ConfigManager.getProerty("BASE_URI"))
-		.and()
-		//.headers("Authentication",getToken(FD))
-		.contentType(" ")
-		.log().uri()
-		.log().method()
-		.log().headers()
+		.spec(Specutil.requestSpec())
 		.when()
 		.post("master")
 		.then()
-		.log().all()
-		.statusCode(401);
+		.spec(Specutil.responseSpec_TEXT(401));
 		
 		
 	}
