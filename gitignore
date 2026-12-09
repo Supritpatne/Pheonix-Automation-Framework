@@ -1,0 +1,26 @@
+
+# Mac OS generated files
+.DS_Store
+
+# Eclipse workspace
+.metadata/
+
+# SonarLint
+.sonarlint/
+
+# Maven generated files
+target/
+
+# TestNG execution reports
+test-output/
+
+# Log files
+*.log
+
+# IDE files
+.idea/
+*.iml
+
+# Temporary files
+*.tmp
+
