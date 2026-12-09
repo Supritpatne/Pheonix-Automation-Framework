@@ -1,1 +1,9 @@
 /target/
+.DS_Store
+.metadata/
+.sonarlint/
+target/
+test-output/
+*.log
+.idea/
+*.iml
