@@ -1,6 +1,11 @@
 package com.api.tests;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import org.testng.annotations.Test;
 
@@ -10,11 +15,9 @@ import com.api.pojo.Customer;
 import com.api.pojo.CustomerAddress;
 import com.api.pojo.CustomerProduct;
 import com.api.pojo.Problems;
-import com.utils.AuthTokenProvider;
-import com.utils.ConfigManager;
 import com.utils.Specutil;
 
-import io.restassured.http.ContentType;
+import io.restassured.module.jsv.JsonSchemaValidator;
 
 public class CreatejobAPITest {
 	
@@ -26,12 +29,12 @@ public class CreatejobAPITest {
 		
 		Customer customer = new Customer("Ajay", "Bale", "9989876789", "", "ajay12@gmail.com", "");
 		CustomerAddress customerAddress = new CustomerAddress("D-409", "Ajaz", "Rv","Nagar", "Banasha", "998767", "India", "KA");
-		CustomerProduct customerProduct = new CustomerProduct("2026-07-13T18:30:00.000Z", "10026264335486", "35318987669168", "35359034261604", "2026-07-13T18:30:00.000Z", 1, 1);
+		CustomerProduct customerProduct = new CustomerProduct("2026-07-13T18:30:00.000Z", "10016214325426", "15018987669118", "35359034261604", "2026-07-13T18:30:00.000Z", 1, 1);
 		Problems problems = new Problems(1, "Battery Issue");
-		Problems[] problemsArray = new Problems[1];
-		problemsArray[0]=problems;
+		List<Problems> problemList = new ArrayList<Problems>();
+		problemList.add(problems);
 		
-		CreateJobPayload createJobPayload = new CreateJobPayload(0, 2, 1, 1, customer, customerAddress, customerProduct, problemsArray);
+		CreateJobPayload createJobPayload = new CreateJobPayload(0, 2, 1, 1, customer, customerAddress, customerProduct, problemList);
 		
 		
 		given()
@@ -41,7 +44,11 @@ public class CreatejobAPITest {
 		.when()
 		.post("/job/create")
 		.then()
-		.spec(Specutil.responseSpec_OK());
+		.spec(Specutil.responseSpec_OK())
+		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-Schema/CreateJobAPIResponseSchema.json"))
+		.body("message",equalTo("Job created successfully. "))
+		.body("data.mst_service_location_id", equalTo(1))
+		.body("data",notNullValue());
 		
 	}
 	
