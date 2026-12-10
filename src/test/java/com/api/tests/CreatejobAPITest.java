@@ -12,7 +12,14 @@ import java.util.List;
 import org.joda.time.Instant;
 import org.testng.annotations.Test;
 
+import com.api.constant.Model;
+import com.api.constant.OEM;
+import com.api.constant.Platform;
+import com.api.constant.Problem;
+import com.api.constant.Product;
 import com.api.constant.Role;
+import com.api.constant.ServiceLocation;
+import com.api.constant.Waranty_Status;
 import com.api.request.model.CreateJobPayload;
 import com.api.request.model.Customer;
 import com.api.request.model.CustomerAddress;
@@ -33,12 +40,14 @@ public class CreatejobAPITest {
 		
 		Customer customer = new Customer("Ajay", "Bale", "9989876789", "", "ajay12@gmail.com", "");
 		CustomerAddress customerAddress = new CustomerAddress("D-409", "Ajaz", "Rv","Nagar", "Banasha", "998767", "India", "KA");
-		CustomerProduct customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "11016214325426", "15118987669118", "35359034261604", getTimeWithDaysAgo(10), 1, 1);
-		Problems problems = new Problems(1, "Battery Issue");
+		CustomerProduct customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "19026214325026", "99110987669118", "35051034261604", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(),
+				Model.NEXUS_2_BLUE.getCode());
+		
+		Problems problems = new Problems(Problem.OVERHEATING.getCode(), "Battery Issue");
 		List<Problems> problemList = new ArrayList<Problems>();
 		problemList.add(problems);
 		
-		CreateJobPayload createJobPayload = new CreateJobPayload(0, 2, 1, 1, customer, customerAddress, customerProduct, problemList);
+		CreateJobPayload createJobPayload = new CreateJobPayload(ServiceLocation.SERVICE_LOCATION_A.getCode(), Platform.FRONT_DESK.getCode(), Waranty_Status.IN_WARANTY.getCode(), OEM.GOODLE.getCode(), customer, customerAddress, customerProduct, problemList);
 		
 		
 		given()
