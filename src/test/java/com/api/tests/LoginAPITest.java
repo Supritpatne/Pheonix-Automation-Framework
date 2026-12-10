@@ -8,7 +8,7 @@ import java.io.IOException;
 
 import org.testng.annotations.Test;
 
-import com.api.testscom.api.pojo.UserCredentials;
+import com.api.request.model.UserCredentials;
 import com.utils.Specutil;
 
 import static com.utils.ConfigManager.*;
