@@ -5,7 +5,7 @@ import static com.utils.ConfigManager.getProerty;
 import org.hamcrest.Matchers;
 
 import com.api.constant.Role;
-import com.api.testscom.api.pojo.UserCredentials;
+import com.api.request.model.UserCredentials;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
@@ -62,6 +62,23 @@ public class Specutil {
 				.setContentType(ContentType.JSON)
 				.setAccept(ContentType.JSON)
 				.addHeader("Authorization", AuthTokenProvider.getToken(role))
+				.log(LogDetail.URI)
+				.log(LogDetail.METHOD)
+				.log(LogDetail.HEADERS)
+				.log(LogDetail.BODY)
+				.build();
+				
+				return request;
+	}
+	
+	public static RequestSpecification requestSpecWithAuth(Role role, Object payload)
+	{
+		RequestSpecification request = new RequestSpecBuilder()
+				.setBaseUri(getProerty("BASE_URI"))
+				.setContentType(ContentType.JSON)
+				.setAccept(ContentType.JSON)
+				.addHeader("Authorization", AuthTokenProvider.getToken(role))
+				.setBody(payload)
 				.log(LogDetail.URI)
 				.log(LogDetail.METHOD)
 				.log(LogDetail.HEADERS)

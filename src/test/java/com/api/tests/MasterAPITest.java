@@ -14,11 +14,11 @@ import com.utils.AuthTokenProvider;
 import com.utils.ConfigManager;
 import com.utils.Specutil;
 
-import io.restassured.module.jsv.JsonSchemaValidator;
+import static io.restassured.module.jsv.JsonSchemaValidator.*;
 
 public class MasterAPITest {
 	
-	@Test
+	@Test(description="verify the master API response is shown correctly",groups= {"api","smoke","regression"})
 	public void masterAPITest()
 	{
 		given()
@@ -36,13 +36,13 @@ public class MasterAPITest {
 		.body("data.mst_oem.size()", greaterThan(0))
 		.body("data.mst_model.size()", greaterThan(0))
 		.body("data.mst_oem.id", everyItem(notNullValue()))
-		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-Schema/MasterAPIResponseSchems.json"));
+		.body(matchesJsonSchemaInClasspath("response-Schema/MasterAPIResponseSchems.json"));
 		
 
 	}
 	
 	
-	@Test
+	@Test(description="verify the master API response for inavlid token giving correct status code",groups= {"negative","smoke","regression"})
 	public void invalidMasterAPITest()
 	{
 		

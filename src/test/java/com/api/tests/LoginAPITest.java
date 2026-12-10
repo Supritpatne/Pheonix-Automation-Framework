@@ -1,33 +1,36 @@
 package com.api.tests;
 
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.lessThan;
+import static org.hamcrest.Matchers.*;
 
 import java.io.IOException;
 
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import com.api.testscom.api.pojo.UserCredentials;
+import com.api.request.model.UserCredentials;
 import com.utils.Specutil;
 
-import static com.utils.ConfigManager.*;
-
-import  io.restassured.http.ContentType;
-import io.restassured.module.jsv.JsonSchemaValidator;
+import static io.restassured.module.jsv.JsonSchemaValidator.*;
 
 public class LoginAPITest {
 	
+	private UserCredentials userCredentials;
+	@BeforeMethod(description="Create the payload for login API")
+	public void setUp()
+	{
+		 userCredentials = new UserCredentials("iamfd", "password");
+	}
 	
-	@Test
+	
+	
+	@Test(description="Verify if login api is working for user iamfd", groups= {"api","regression","smoke"})
 	public  void loginAPITest() throws IOException
 	{
 		
 		System.out.println("-------------"+(System.getProperty("env")));
 		
 	//RestAssured code!
-		UserCredentials userCredentials = new UserCredentials("iamfd", "password");
-		
 		given()
 			.spec(Specutil.requestSpec(userCredentials))
 		.when()
@@ -36,7 +39,7 @@ public class LoginAPITest {
 			.spec(Specutil.responseSpec_OK())
 			.body("message",equalTo("Success"))
 			.and()
-			.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-Schema/LoginResponseSchema.json"));
+			.body(matchesJsonSchemaInClasspath("response-Schema/LoginResponseSchema.json"));
 		
 	}
 

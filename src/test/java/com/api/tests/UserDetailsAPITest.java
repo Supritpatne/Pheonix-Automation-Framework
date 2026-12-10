@@ -9,11 +9,11 @@ import org.testng.annotations.Test;
 
 import com.utils.Specutil;
 
-import io.restassured.module.jsv.JsonSchemaValidator;
+import static io.restassured.module.jsv.JsonSchemaValidator.*;
 
 public class UserDetailsAPITest {
 	
-	@Test
+	@Test(description="verify the usercredential API response is shown correctly",groups= {"api","smoke","regression"})
 	public void userDetailsAPITest() throws IOException
 	{	
 		given()
@@ -22,7 +22,7 @@ public class UserDetailsAPITest {
 		.get("userdetails")
 		.then()
 		.spec(Specutil.responseSpec_OK())
-		.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-Schema/UserDetailsResponseSchema.json"));
+		.body(matchesJsonSchemaInClasspath("response-Schema/UserDetailsResponseSchema.json"));
 		
 	}
 	

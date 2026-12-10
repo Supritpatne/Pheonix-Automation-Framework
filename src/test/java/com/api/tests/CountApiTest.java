@@ -15,7 +15,7 @@ import com.utils.Specutil;
 
 public class CountApiTest {
 
-	@Test
+	@Test(description="verify the Count API response is shown correctly",groups= {"api","smoke","regression"})
 	public void verifyCountAPIResponse()
 	{
 		
@@ -35,7 +35,7 @@ public class CountApiTest {
 		
 	}
 	
-	@Test
+	@Test(description="verify the count API response for invalid toke  shown correct status code",groups= {"negative","smoke","regression"})
 	public void countAPITest_MissingAuthToken()
 	{
 		

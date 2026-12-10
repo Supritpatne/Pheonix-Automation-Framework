@@ -3,7 +3,7 @@ package com.utils;
 import static io.restassured.RestAssured.given;
 
 import com.api.constant.Role;
-import com.api.testscom.api.pojo.UserCredentials;
+import com.api.request.model.UserCredentials;
 
 import io.restassured.http.ContentType;
 import static org.hamcrest.Matchers.*;
