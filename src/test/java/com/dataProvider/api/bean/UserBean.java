@@ -1,11 +1,11 @@
 package com.dataProvider.api.bean;
 
-public class UserPojo {
+public class UserBean {
 	
 	private String username;
 	private String password;
 	
-	public UserPojo()
+	public UserBean()
 	{
 		
 	}
