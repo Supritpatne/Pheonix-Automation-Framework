@@ -1,26 +1,26 @@
-package com.demo.csv;
+package com.utils;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.List;
 
+import com.dataProvider.api.bean.UserPojo;
 import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvToBean;
 import com.opencsv.bean.CsvToBeanBuilder;
-import com.opencsv.exceptions.CsvException;
 
-public class ReadCSVFileMapToPOJO {
+public class CSVReaderUtil {
 	
-	
-	
-	public static void main(String[] args) throws IOException, CsvException
+	private CSVReaderUtil()
 	{
-		InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream("testData/loginCred.csv");
+		
+	}
+	
+	public static void loadCSV(String pathOfCSVFile) 
+	{
+		InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream(pathOfCSVFile);
 		InputStreamReader isr = new InputStreamReader(is);
 		CSVReader csvReader= new CSVReader(isr);
-		
-		//Write code to Map the csv to POJO
 		
 		CsvToBean<UserPojo> csvToBean = new CsvToBeanBuilder(csvReader)
 				.withType(UserPojo.class)
@@ -32,5 +32,6 @@ public class ReadCSVFileMapToPOJO {
 		System.out.println(userList.get(0).getUsername());
 		
 	}
+	
 
 }

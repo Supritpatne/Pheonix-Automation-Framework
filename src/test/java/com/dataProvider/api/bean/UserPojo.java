@@ -1,4 +1,4 @@
-package com.demo.csv;
+package com.dataProvider.api.bean;
 
 public class UserPojo {
 	
@@ -10,11 +10,6 @@ public class UserPojo {
 		
 	}
 	
-	public UserPojo(String username, String password) {
-		super();
-		this.username = username;
-		this.password = password;
-	}
 
 	public String getUsername() {
 		return username;
