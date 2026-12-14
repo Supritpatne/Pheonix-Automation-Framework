@@ -10,6 +10,7 @@
 			<class name="com.api.tests.CountApiTest" />
 			<class name="com.api.tests.MasterAPITest" />
 			<class name="com.api.tests.CreateJobAPITest" />
+			<class name="com.api.tests.datadriven.CreatejobAPIDBDataDrivenTest" />
 			
 		</classes>
 	</test>
