@@ -64,6 +64,13 @@ public class CreateJobPayloadDataDao {
 
 						""";
 	
+	
+	private CreateJobPayloadDataDao()
+	{
+		
+	}
+	
+	
 	public static List<CreateJobBean> getCreateJobPayloaddata()
 	{
 		Connection connection =null;

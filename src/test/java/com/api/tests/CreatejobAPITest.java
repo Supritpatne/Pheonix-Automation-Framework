@@ -36,7 +36,7 @@ public class CreatejobAPITest {
 	{
 		Customer customer = new Customer("Ajay", "Bale", "9989876789", "", "ajay12@gmail.com", "");
 		CustomerAddress customerAddress = new CustomerAddress("D-409", "Ajaz", "Rv","Nagar", "Banasha", "998767", "India", "KA");
-		CustomerProduct customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "19026214325026", "99110987669118", "35051034261604", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(),
+		CustomerProduct customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "19026214335026", "99110927669118", "35051034261604", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(),
 				Model.NEXUS_2_BLUE.getCode());
 		
 		Problems problems = new Problems(Problem.OVERHEATING.getCode(), "Battery Issue");
