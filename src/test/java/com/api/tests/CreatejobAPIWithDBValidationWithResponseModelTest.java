@@ -39,7 +39,7 @@ import com.utils.Specutil;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 
-public class CreatejobAPIWithDBValidationTest2 {
+public class CreatejobAPIWithDBValidationWithResponseModelTest {
 	
 	private Customer customer;
 	private CustomerAddress customerAddress;

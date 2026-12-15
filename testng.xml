@@ -11,7 +11,7 @@
 			<class name="com.api.tests.MasterAPITest" />
 			<class name="com.api.tests.CreateJobAPITest" />
 			<class name="com.api.tests.datadriven.CreatejobAPIDBDataDrivenTest" />
-			
+			<class name="com.api.tests.datadriven.CreatejobAPIWithDBValidationWithResponseModelTest" />
 		</classes>
 	</test>
 </suite>
