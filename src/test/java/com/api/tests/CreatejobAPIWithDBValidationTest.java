@@ -28,9 +28,11 @@ import com.api.request.model.Problems;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;
+import com.database.dao.MapJobProblemDao;
 import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
 import com.database.model.CustomerProductDBModel;
+import com.database.model.MapJobProblemModel;
 import com.utils.Specutil;
 
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -48,7 +50,7 @@ public class CreatejobAPIWithDBValidationTest {
 	{
 		 customer = new Customer("Ajay", "Bale", "9989876789", "", "ajay12@gmail.com", "");
 		 customerAddress = new CustomerAddress("D-409", "Ajaz", "Rv","Nagar", "Banasha", "998767", "India", "KA");
-		 customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "19561614927020", "65616080169118", "35051034261604", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(),
+		 customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "19561614327040", "65912080169118", "35051034261604", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(),
 				Model.NEXUS_2_BLUE.getCode());
 		
 		Problems problems = new Problems(Problem.OVERHEATING.getCode(), "Battery Issue");
@@ -98,6 +100,14 @@ public class CreatejobAPIWithDBValidationTest {
 		Assert.assertEquals(customer.mobile_number_alt(), customerDataFromDB.mobile_number_alt());
 		System.out.println("===========");
 		
+		int tr_job_head_id = response.then().extract().body().jsonPath().getInt("data.id");
+		
+		MapJobProblemModel jobDataFromDB = MapJobProblemDao.getProblemDetails(tr_job_head_id);
+		Assert.assertEquals(jobDataFromDB.mst_problem_id(), createJobPayload.problems().get(0).id());
+		Assert.assertEquals(jobDataFromDB.mst_problem_id(), createJobPayload.problems().get(0).remark());
+		
+		System.out.println("===========");
+		
 		System.out.println(customerDataFromDB.tr_customer_address_id());
 		CustomerAddressDBModel customerAddressFromDB = CustomerAddressDao.getCustomerAddress(customerDataFromDB.tr_customer_address_id());
 		
@@ -121,6 +131,9 @@ public class CreatejobAPIWithDBValidationTest {
 		Assert.assertEquals(customerProductDBData.imei1(), customerProduct.imei1());
 		Assert.assertEquals(customerProductDBData.imei2(), customerProduct.imei2());
 		Assert.assertEquals(customerProductDBData.popurl(), customerProduct.popurl());
+		System.out.println("===========");
+		
+		
 		
 		
 		
