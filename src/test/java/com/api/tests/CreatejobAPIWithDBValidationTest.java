@@ -28,10 +28,12 @@ import com.api.request.model.Problems;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;
+import com.database.dao.JobHeadDao;
 import com.database.dao.MapJobProblemDao;
 import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
 import com.database.model.CustomerProductDBModel;
+import com.database.model.JobHeadModel;
 import com.database.model.MapJobProblemModel;
 import com.utils.Specutil;
 
@@ -50,7 +52,7 @@ public class CreatejobAPIWithDBValidationTest {
 	{
 		 customer = new Customer("Ajay", "Bale", "9989876789", "", "ajay12@gmail.com", "");
 		 customerAddress = new CustomerAddress("D-409", "Ajaz", "Rv","Nagar", "Banasha", "998767", "India", "KA");
-		 customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "19561614327040", "65912080169118", "35051034261604", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(),
+		 customerProduct = new CustomerProduct(getTimeWithDaysAgo(10), "19501614327040", "65911080169118", "35051034261604", getTimeWithDaysAgo(10), Product.NEXUS_2.getCode(),
 				Model.NEXUS_2_BLUE.getCode());
 		
 		Problems problems = new Problems(Problem.OVERHEATING.getCode(), "Battery Issue");
@@ -133,6 +135,8 @@ public class CreatejobAPIWithDBValidationTest {
 		Assert.assertEquals(customerProductDBData.popurl(), customerProduct.popurl());
 		System.out.println("===========");
 		
+		JobHeadModel jobHeadFromJB = JobHeadDao.getDataFromJobHead(customerId);
+		Assert.assertEquals(jobHeadFromJB.mst_service_location_id(), createJobPayload.mst_service_location_id());
 		
 		
 		
