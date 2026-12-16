@@ -1,17 +1,30 @@
 package com.utils;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.api.constant.Role;
 import com.api.request.model.UserCredentials;
 
 import io.restassured.http.ContentType;
-import static org.hamcrest.Matchers.*;
 
 
 public class AuthTokenProvider {
+	
+	private static Map<Role, String> tokenCache = new ConcurrentHashMap<Role, String>();
+	
 
 	public static String getToken(Role role) {
+		
+		if(tokenCache.containsKey(role))
+		{
+			return tokenCache.get(role);
+		}
+		
+		
 
 		UserCredentials userCredentials = null;
 
@@ -29,6 +42,7 @@ public class AuthTokenProvider {
 				.body(userCredentials).when().post("login").then().log().ifValidationFails().statusCode(200)
 				.body("message", equalTo("Success")).extract().body().jsonPath().getString("data.token");
 
+		tokenCache.put(role, token);
 		return token;
 
 	}
