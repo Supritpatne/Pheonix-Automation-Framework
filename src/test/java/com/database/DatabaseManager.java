@@ -1,10 +1,10 @@
 package com.database;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 
 import com.utils.ConfigManager;
+import com.utils.EnvUtil;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -14,9 +14,9 @@ public class DatabaseManager {
 
 	}
 
-	private static String DB_URL = ConfigManager.getProerty("DB_URL");
-	private static String DB_USER_NAME = ConfigManager.getProerty("DB_USER_NAME");
-	private static String DB_PASSWORD = ConfigManager.getProerty("DB_PASSWORD");
+	private static String DB_URL = EnvUtil.getValue("DB_URL");
+	private static String DB_USER_NAME = EnvUtil.getValue("DB_USER_NAME");
+	private static String DB_PASSWORD = EnvUtil.getValue("DB_PASSWORD");
 	private static int MAX_POOLSIZE = Integer.parseInt(ConfigManager.getProerty("MAX_POOL_SIZE"));
 	private static int MIN_IDLE_COUNT = Integer.parseInt(ConfigManager.getProerty("MIN_IDLE_COUNT"));
 	private static int CONNECTION_TIME_OUT_IN_SECS = Integer.parseInt(ConfigManager.getProerty("CONNECTION_TIME_OUT_IN_SECS"));
