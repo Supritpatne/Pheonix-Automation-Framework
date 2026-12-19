@@ -1,25 +1,30 @@
 package com.api.tests;
 
-import static com.api.constant.Role.*;
-import static io.restassured.RestAssured.given;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 import java.io.IOException;
 
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.api.constant.Role;
+import com.api.services.UserService;
 import com.utils.Specutil;
 
-import static io.restassured.module.jsv.JsonSchemaValidator.*;
-
 public class UserDetailsAPITest {
+	
+	private UserService userService ;
+	@BeforeMethod(description = "Setting up the UserService instance")
+	public void setup()
+	{
+		 userService = new UserService();
+	}
+	
 	
 	@Test(description="verify the usercredential API response is shown correctly",groups= {"api","smoke","regression"})
 	public void userDetailsAPITest() throws IOException
 	{	
-		given()
-		.spec(Specutil.requestSpecWithAuth(FD))
-		.when()
-		.get("userdetails")
+		 userService.userDetails(Role.FD)
 		.then()
 		.spec(Specutil.responseSpec_OK())
 		.body(matchesJsonSchemaInClasspath("response-Schema/UserDetailsResponseSchema.json"));

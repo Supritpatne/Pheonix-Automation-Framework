@@ -1,11 +1,12 @@
 package com.api.tests.datadriven;
 
-import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
 
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.api.services.AuthService;
 import com.dataProvider.api.bean.UserBean;
 import com.utils.Specutil;
 
@@ -19,6 +20,14 @@ public class LoginAPIDataDrivenTest {
 //	}
 //	
 	
+	private AuthService authService;
+	
+	@BeforeMethod(description = "Initializing the Auth Service")
+	public void setup()
+	{
+		authService = new AuthService();
+	}
+	
 	
 	@Test(description="Verify if login api is working for user iamfd", 
 			groups= {"api","regression","smoke,datadriven"},
@@ -30,10 +39,8 @@ public class LoginAPIDataDrivenTest {
 		System.out.println("-------------"+(System.getProperty("env")));
 		
 	//RestAssured code!
-		given()
-			.spec(Specutil.requestSpec(userbean))
-		.when()
-			.post("login")
+		
+		authService.login(userbean)
 		.then()
 			.spec(Specutil.responseSpec_OK())
 			.body("message",equalTo("Success"))
